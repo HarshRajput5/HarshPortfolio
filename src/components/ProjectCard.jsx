@@ -12,11 +12,25 @@ export default function ProjectCard({ project }) {
     }
   }, [galleryOpen]);
 
+  const openGallery = () => setGalleryOpen(true);
   const closeGallery = () => dialogRef.current?.close();
 
   return (
     <>
-      <article className="latestprojects-card">
+      <article
+        className={`latestprojects-card${screenshots.length ? ' latestprojects-card--interactive' : ''}`}
+        role={screenshots.length ? 'button' : undefined}
+        tabIndex={screenshots.length ? 0 : undefined}
+        aria-label={screenshots.length ? `${project.title}: Explore UI` : undefined}
+        aria-haspopup={screenshots.length ? 'dialog' : undefined}
+        onClick={screenshots.length ? openGallery : undefined}
+        onKeyDown={screenshots.length ? (event) => {
+          if (event.key === 'Enter' || event.key === ' ' || event.code === 'Space') {
+            event.preventDefault();
+            openGallery();
+          }
+        } : undefined}
+      >
         <div className={`latestprojects-media${screenshots.length ? ' latestprojects-media--screen' : ''}`}>
           <img
             src={project.coverImage ?? project.image}
@@ -39,14 +53,9 @@ export default function ProjectCard({ project }) {
           <p className="latestprojects-description">{project.description}</p>
         )}
         {screenshots.length > 0 && (
-          <button
-            className="latestprojects-gallery-trigger"
-            type="button"
-            aria-haspopup="dialog"
-            onClick={() => setGalleryOpen(true)}
-          >
+          <span className="latestprojects-gallery-trigger">
             Explore UI <span aria-hidden="true">↗</span>
-          </button>
+          </span>
         )}
       </article>
 

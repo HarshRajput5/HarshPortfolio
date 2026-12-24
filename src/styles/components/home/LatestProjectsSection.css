@@ -81,6 +81,10 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.latestprojects-card--interactive {
+  cursor: pointer;
+}
+
 .latestprojects-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-soft);
