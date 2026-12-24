@@ -4,6 +4,8 @@ A React portfolio website built with Vite.
 
 ## Run locally
 
+Requires Node.js 26.x.
+
 ```bash
 npm install
 npm run dev
