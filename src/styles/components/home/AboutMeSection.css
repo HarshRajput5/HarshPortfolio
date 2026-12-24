@@ -1,261 +1,121 @@
 .aboutme-section {
-  display: flex;
-  background: #35543B;
-  color: #fff;
-  padding: 60px 40px;
-  align-items: center;
-  justify-content: center;
-  min-height: 80vh;
-}
-.aboutme-left {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.aboutme-image-circle {
-  position: relative;
-  width: 350px;
-  height: 350px;
-  background: #F6B93B;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.aboutme-img {
-  width: 260px;
-  height: 320px;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 30px;
-  z-index: 1;
-  position: relative;
-}
-.skill-tags-brick {
-  position: absolute;
-  bottom: 12px;
-  left: 0;
-  width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: 8px 12px;
-  justify-content: center;
-  z-index: 2;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding: clamp(3.5rem, 7vw, 6rem) max(1.5rem, calc((100% - var(--content-width)) / 2));
+  background: var(--color-brand);
+  color: var(--color-surface);
 }
 
-.skill-tag {
-  position: absolute;
-  border-radius: 20px;
-  padding: 6px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  z-index: 2;
-  color: #35543B;
-  white-space: nowrap;
-}
-.tag1 {
-  background: #F6B93B;
-  left: 90px;
-  bottom: 110px;
-  margin: 5px;
-}
-.tag2 {
-  background: #4B6B50;
-  left: 30px;
-  bottom: 80px;
-  color: #fff;
-  margin: 5px;
-}
-.tag3 {
-  background: #F6B93B;
-  left: 170px;
-  bottom: 80px;
-  margin: 5px;
-}
-.tag4 {
-  background: #F6B93B;
-  left: 10px;
-  bottom: 50px;
-  margin: 5px;
-}
-.tag5 {
-  background: #fff;
-  left: 120px;
-  bottom: 50px;
-  color: #35543B;
-  margin: 5px;
-}
-.tag6 {
-  background: #4B6B50;
-  left: 210px;
-  bottom: 50px;
-  color: #fff;
-  margin: 5px;
-}
-.tag7 {
-  background: #F6B93B;
-  left: 60px;
-  bottom: 20px;
-  margin: 5px;
+.aboutme-left {
+  display: grid;
+  place-items: center;
 }
 
-/* Offset every even row for brick effect */
-.skill-tags-brick .skill-tag:nth-child(4),
-.skill-tags-brick .skill-tag:nth-child(5),
-.skill-tags-brick .skill-tag:nth-child(6) {
-  margin-left: 24px;
+.aboutme-image-circle {
+  display: grid;
+  width: min(100%, 350px);
+  aspect-ratio: 1;
+  place-items: end center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #fff4d6 0, #f7e7b9 54%, #dfe8d7 100%);
+}
+
+.aboutme-img {
+  width: 82%;
+  height: 94%;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 .aboutme-right {
-  flex: 1.2;
-  padding-left: 40px;
+  max-width: 660px;
 }
+
 .aboutme-label {
-  color: #F6B93B;
-  font-weight: 600;
-  margin-bottom: 10px;
-  font-size: 18px;
+  margin-bottom: 0.6rem;
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
-.aboutme-right h1 {
-  text-align: left;
+
+.aboutme-right h2 {
   margin: 0;
-  padding: 0;
+  color: var(--color-surface);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
 }
 
 .aboutme-highlight {
-  color: #F6B93B;
-  font-style: italic;
+  color: var(--color-accent);
 }
+
 .aboutme-desc {
-  color: #d3d3d3;
-  margin: 18px 0 32px 0;
-  font-size: 17px;
-  max-width: 500px;
+  max-width: 58ch;
+  margin: 1.25rem 0 2rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.05rem;
+  line-height: 1.75;
 }
+
 .aboutme-stats {
-  display: flex;
-  gap: 40px;
-  margin-bottom: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
+
+.aboutme-stats > div {
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
 .stat-number {
-  color: #F6B93B;
-  font-size: 28px;
-  font-weight: 700;
-}
-.aboutme-actions {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.aboutme-cv-btn {
-  background: #F6B93B;
-  color: #35543B;
-  border: none;
-  border-radius: 24px;
-  padding: 12px 32px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.aboutme-cv-btn:hover {
-  background: #fff;
-  color: #F6B93B;
-}
-.aboutme-signature {
-  font-family: 'Dancing Script', cursive;
-  font-size: 28px;
-  color: #F6B93B;
-  margin-left: 12px;
+  color: var(--color-accent);
+  font-size: 1.8rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 800px) {
   .aboutme-section {
-    flex-direction: column;
-    padding: 40px 10px;
-    min-height: unset;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3.5rem 1.5rem;
   }
-  .aboutme-left, .aboutme-right {
-    flex: unset;
-    padding-left: 0;
-    width: 100%;
-    justify-content: center;
-    align-items: center;
-  }
-  .aboutme-right {
-    padding-top: 32px;
-    text-align: center;
-  }
-  .aboutme-right h1 {
-    text-align: center;
-    margin: 0;
-    padding: 0;
-  }
-}
 
-@media (max-width: 600px) {
-  .aboutme-section {
-    padding: 24px 2vw;
-  }
   .aboutme-image-circle {
-    width: 200px;
-    height: 200px;
+    width: min(70vw, 300px);
   }
-  .aboutme-img {
-    width: 140px;
-    height: 170px;
-    object-fit: cover;
-    object-position: top;
-    border-radius: 18px;
-    z-index: 1;
-    position: relative;
-  }
-  .aboutme-right h1 {
+
+  .aboutme-right {
+    max-width: 620px;
+    margin: 0 auto;
     text-align: center;
-    margin: 0;
-    padding: 0;
   }
-  .skill-tag {
-    font-size: 10px;
-    padding: 3px 8px;
+}
+
+@media (max-width: 480px) {
+  .aboutme-section {
+    padding: 3rem 1rem;
   }
-  .tag1 { left: 45px; bottom: 60px; }
-  .tag2 { left: 10px; bottom: 45px; }
-  .tag3 { left: 100px; bottom: 45px; }
-  .tag4 { left: 0px; bottom: 25px; }
-  .tag5 { left: 60px; bottom: 25px; }
-  .tag6 { left: 120px; bottom: 25px; }
-  .tag7 { left: 30px; bottom: 8px; }
-  .aboutme-label {
-    font-size: 15px;
-  }
-  .aboutme-desc {
-    font-size: 14px;
-    margin: 12px 0 20px 0;
-  }
+
   .aboutme-stats {
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 18px;
+    gap: 0.6rem;
   }
+
+  .aboutme-stats > div {
+    font-size: 0.78rem;
+  }
+
   .stat-number {
-    font-size: 20px;
+    font-size: 1.55rem;
   }
-  .aboutme-actions {
-    flex-direction: column;
-    gap: 10px;
-  }
-  .aboutme-cv-btn {
-    padding: 8px 18px;
-    font-size: 14px;
-  }
-  .aboutme-signature {
-    font-size: 20px;
-    margin-left: 0;
-  }
-} 
+}

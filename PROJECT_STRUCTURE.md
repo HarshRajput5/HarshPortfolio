@@ -10,12 +10,11 @@ This document describes the structure and organization of the project.
 portfolio/
 │
 ├── public/                  # Static files (favicon, images, etc.)
-│   └── vite.svg
+│   └── favicon.svg
 │
 ├── src/                     # All source code
 │   ├── assets/              # Static assets (images, fonts, etc.)
-│   │   ├── AI_Character.png
-│   │   └── react.svg
+│   │   └── AI_Character.png
 │   │
 │   ├── components/          # Reusable UI components
 │   │   └── home/            # Home page-specific components

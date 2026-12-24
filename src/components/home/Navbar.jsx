@@ -21,9 +21,10 @@ const Navbar = () => {
 
   return (
     <header className="navbar">
-      <div className="navbar__logo" style={{cursor: 'pointer'}} onClick={() => navigate('/', { replace: true })}>
-        <span role="img" aria-label="logo">🌟</span> Harsh's Portfolio
-      </div>
+    <Link className="navbar__logo" to="/">
+      <span className="navbar__mark" aria-hidden="true">HR</span>
+      <span>Harsh Rajput</span>
+    </Link>
       <nav className="navbar__links">
         <Link to="/skills">Skills</Link>
         <a href="#about" onClick={e => { e.preventDefault(); handleSectionNav('about'); }}>About</a>
@@ -31,21 +32,27 @@ const Navbar = () => {
         <Link to="/projects">Projects</Link>
         <a href="#contact" onClick={e => { e.preventDefault(); handleSectionNav('contact'); }}>Contact</a>
       </nav>
-      <button className="navbar__hamburger" onClick={() => setDrawerOpen(true)} aria-label="Open menu">
+      <button
+        className="navbar__hamburger"
+        onClick={() => setDrawerOpen(true)}
+        aria-label="Open menu"
+        aria-expanded={drawerOpen}
+        aria-controls="mobile-navigation"
+      >
         <span className="hamburger-bar"></span>
         <span className="hamburger-bar"></span>
         <span className="hamburger-bar"></span>
       </button>
       <div className="navbar__profile">
-        <img src="https://firebasestorage.googleapis.com/v0/b/interior-designer-7d03e.appspot.com/o/AI_Character.png?alt=media&token=a3cb15ac-6dc3-45ba-9f70-13d78a5a7ef3" alt="John Doe" className="profile-img" />
+        <img src="https://firebasestorage.googleapis.com/v0/b/interior-designer-7d03e.appspot.com/o/AI_Character.png?alt=media&token=a3cb15ac-6dc3-45ba-9f70-13d78a5a7ef3" alt="Harsh Rajput" className="profile-img" />
       </div>
       {/* Drawer */}
-      <div className={`drawer ${drawerOpen ? 'open' : ''}`}> 
+      <div className={`drawer ${drawerOpen ? 'open' : ''}`}>
         <button className="drawer__close" onClick={() => setDrawerOpen(false)} aria-label="Close menu">&times;</button>
-        <nav className="drawer__links">
+        <nav className="drawer__links" id="mobile-navigation" aria-hidden={!drawerOpen}>
           <Link to="/skills" onClick={() => setDrawerOpen(false)}>Skills</Link>
           <a href="#about" onClick={e => { e.preventDefault(); handleSectionNav('about'); }}>About</a>
-          <a href="#skills" onClick={e => { e.preventDefault(); handleSectionNav('skills'); }}>Skills</a>
+          <a href="#skills" onClick={e => { e.preventDefault(); handleSectionNav('skills'); }}>Tools</a>
           <Link to="/projects" onClick={() => setDrawerOpen(false)}>Projects</Link>
           <a href="#contact" onClick={e => { e.preventDefault(); handleSectionNav('contact'); }}>Contact</a>
         </nav>

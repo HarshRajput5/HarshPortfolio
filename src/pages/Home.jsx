@@ -27,18 +27,15 @@ const Home = () => {
       <Meta property="og:title" content="Harsh Rajput | Portfolio" />
       <Meta property="og:description" content="Freelancer specializing in Flutter, Android, iOS, React, and Website Development. Let's build something your users will love!" />
       <Meta property="og:type" content="website" />
-      <Meta property="og:url" content="https://your-portfolio-url.com" />
-      <Meta property="og:image" content="https://your-portfolio-url.com/preview.png" />
-      <Meta name="twitter:card" content="summary_large_image" />
+      <Meta name="twitter:card" content="summary" />
       <Meta name="twitter:title" content="Harsh Rajput | Portfolio" />
       <Meta name="twitter:description" content="Freelancer specializing in Flutter, Android, iOS, React, and Website Development." />
-      <Meta name="twitter:image" content="https://your-portfolio-url.com/preview.png" />
       <main>
         <HeroSection />
+        <LatestProjectsSection />
         <ServicesSection />
         <AboutMeSection />
         <FavoriteToolsSection />
-        <LatestProjectsSection />
       </main>
     </>
   );
