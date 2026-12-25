@@ -1,0 +1,85 @@
+.latestprojects-card {
+  position: relative;
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), border-color 0.35s var(--ease-out-expo);
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.latestprojects-card > * {
+  transform: translateZ(0);
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.latestprojects-card:hover > * {
+  transform: translateZ(20px);
+}
+
+.latestprojects-card:hover > *:nth-child(2) {
+  transform: translateZ(28px);
+}
+
+.latestprojects-card:hover > *:nth-child(3) {
+  transform: translateZ(34px);
+}
+
+.latestprojects-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(242, 182, 61, 0.14),
+    transparent 60%
+  );
+}
+
+.latestprojects-card:hover::before {
+  opacity: 1;
+}
+
+.latestprojects-card:hover {
+  box-shadow: 0 26px 60px rgba(31, 52, 33, 0.16);
+}
+
+.latestprojects-media {
+  overflow: hidden;
+  border-radius: calc(var(--radius-card) - 0.35rem);
+}
+
+.latestprojects-img {
+  transition: transform 0.65s var(--ease-out-expo);
+}
+
+.latestprojects-card:hover .latestprojects-img {
+  transform: scale(1.06);
+}
+
+.latestprojects-gallery-trigger span {
+  display: inline-block;
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.latestprojects-card:hover .latestprojects-gallery-trigger span {
+  transform: translate(3px, -2px);
+}
+
+.latestprojects-card:active {
+  transform: scale(0.985);
+}
+
+@media (max-width: 1023px) {
+  .latestprojects-card::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .latestprojects-card::before {
+    display: none;
+  }
+}

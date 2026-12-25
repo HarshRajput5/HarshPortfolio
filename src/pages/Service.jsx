@@ -1,6 +1,7 @@
 import './Service.css';
 import { Title, Meta } from 'react-head';
 import { FaGlobe, FaLayerGroup, FaMobileAlt, FaPaintBrush, FaServer } from 'react-icons/fa';
+import Reveal from '../components/Reveal';
 
 const services = [
   {
@@ -38,20 +39,24 @@ export default function Service() {
       <Meta name="keywords" content="Harsh Rajput, Mobile App Development, Web Development, Backend Development, Full Stack, UI/UX" />
       <main className="service-main">
         <div className="service-header">
-          <span className="service-section-label">— Skills</span>
-          <h2 className="service-title">
-            <span className="service-title-highlight">Skills</span> I <span className="service-title-bold">Have</span>
-          </h2>
+          <Reveal>
+            <span className="service-section-label">— Skills</span>
+            <h2 className="service-title">
+              <span className="service-title-highlight">Skills</span> I <span className="service-title-bold">Have</span>
+            </h2>
+          </Reveal>
         </div>
         <div className="service-grid">
-          {services.map((service) => {
+          {services.map((service, index) => {
             const Icon = service.icon;
             return (
-              <article className="service-card" key={service.title}>
-                <div className="service-icon"><Icon aria-hidden="true" /></div>
-                <h3 className="service-card-title">{service.title}</h3>
-                <p className="service-card-desc">{service.desc}</p>
-              </article>
+              <Reveal key={service.title} delay={index * 0.06} y={22}>
+                <article className="service-card">
+                  <div className="service-icon"><Icon aria-hidden="true" /></div>
+                  <h3 className="service-card-title">{service.title}</h3>
+                  <p className="service-card-desc">{service.desc}</p>
+                </article>
+              </Reveal>
             );
           })}
         </div>

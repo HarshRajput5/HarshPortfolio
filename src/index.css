@@ -24,6 +24,13 @@
   --shadow-soft: 0 16px 48px rgba(31, 52, 33, 0.08);
   --radius-card: 1.25rem;
   --content-width: 1200px;
+
+  /* Motion tokens */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --dur-fast: 0.25s;
+  --dur-reveal: 0.7s;
+  --dur-intro: 1.2s;
 }
 
 *,
@@ -36,9 +43,29 @@ html {
   scroll-behavior: smooth;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 body {
   min-height: 100vh;
   margin: 0;
+}
+
+/* Subtle cinematic film grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 img {
@@ -58,6 +85,51 @@ button {
 
 a {
   color: inherit;
+}
+
+/* Scroll storytelling: accent edge reveal on each section */
+.story-section {
+  position: relative;
+}
+
+.story-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-accent), rgba(242, 182, 61, 0.15) 55%, transparent);
+  transform: scaleX(var(--story-line, 0));
+  transform-origin: left center;
+}
+
+.story-section .latestprojects-heading,
+.story-section .services-title,
+.story-section .aboutme-right h2,
+.story-section .favtools-heading,
+.story-section .service-main .service-title,
+.story-section .footer-cta-headline {
+  clip-path: inset(0 calc((1 - var(--heading-reveal, 1)) * 100%) 0 0);
+}
+
+/* Mobile-friendly tactile feedback */
+@media (pointer: coarse) {
+  .btn-primary:active,
+  .btn-outline:active,
+  .footer-cta-btn:active,
+  .latestprojects-viewall:active,
+  .services-viewall:active {
+    transform: scale(0.96);
+  }
+
+  .latestprojects-card:active,
+  .service-card:active,
+  .favtools-card:active {
+    transform: scale(0.985);
+  }
 }
 
 :focus-visible {

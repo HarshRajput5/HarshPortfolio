@@ -1,0 +1,40 @@
+.favtools-marquee {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.favtools-marquee-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  animation: favtools-scroll 26s linear infinite;
+}
+
+.favtools-marquee:hover .favtools-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes favtools-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favtools-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .favtools-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+}

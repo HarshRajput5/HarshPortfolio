@@ -1,17 +1,28 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import MagneticButton from '../MagneticButton';
+import { scrollToTarget } from '../../lib/scroll';
+import './NavbarScroll.css';
 
 const Navbar = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Helper to handle section navigation
   const handleSectionNav = (section) => {
     if (location.pathname === '/') {
       // Already on home, scroll directly
       const el = document.getElementById(section);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      if (el && !scrollToTarget(el)) el.scrollIntoView({ behavior: 'smooth' });
     } else {
       // Navigate to home and pass section in state
       navigate('/', { state: { scrollTo: section } });
@@ -20,7 +31,7 @@ const Navbar = () => {
   };
 
   return (
-    <header className="navbar">
+    <header className={`navbar${scrolled ? ' navbar--scrolled' : ''}`}>
     <Link className="navbar__logo" to="/">
       <span className="navbar__mark" aria-hidden="true">HR</span>
       <span>Harsh Rajput</span>
@@ -43,9 +54,11 @@ const Navbar = () => {
         <span className="hamburger-bar"></span>
         <span className="hamburger-bar"></span>
       </button>
-      <div className="navbar__profile">
-        <img src="https://firebasestorage.googleapis.com/v0/b/interior-designer-7d03e.appspot.com/o/AI_Character.png?alt=media&token=a3cb15ac-6dc3-45ba-9f70-13d78a5a7ef3" alt="Harsh Rajput" className="profile-img" />
-      </div>
+      <MagneticButton className="navbar__profile magnetic-profile" strength={0.18}>
+        <a href="#contact" onClick={(e) => { e.preventDefault(); handleSectionNav('contact'); }} aria-label="Go to contact">
+          <img src="https://firebasestorage.googleapis.com/v0/b/interior-designer-7d03e.appspot.com/o/AI_Character.png?alt=media&token=a3cb15ac-6dc3-45ba-9f70-13d78a5a7ef3" alt="Harsh Rajput" className="profile-img" />
+        </a>
+      </MagneticButton>
       {/* Drawer */}
       <div className={`drawer ${drawerOpen ? 'open' : ''}`}>
         <button className="drawer__close" onClick={() => setDrawerOpen(false)} aria-label="Close menu">&times;</button>

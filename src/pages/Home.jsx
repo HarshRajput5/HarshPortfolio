@@ -5,18 +5,25 @@ import ServicesSection from '../components/home/ServicesSection';
 import AboutMeSection from '../components/home/AboutMeSection';
 import FavoriteToolsSection from '../components/home/FavoriteToolsSection';
 import LatestProjectsSection from '../components/home/LatestProjectsSection';
+import { scrollToTarget } from '../lib/scroll';
 import { Title, Meta } from 'react-head';
 
 const Home = () => {
   const location = useLocation();
 
   useEffect(() => {
-    if (location.state && location.state.scrollTo) {
-      const el = document.getElementById(location.state.scrollTo);
-      if (el) {
+    const sectionId = location.state?.scrollTo;
+    if (!sectionId) return undefined;
+
+    // Wait one frame for pinned ScrollTriggers to finish their initial refresh.
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(sectionId);
+      if (el && !scrollToTarget(el)) {
         el.scrollIntoView({ behavior: 'smooth' });
       }
-    }
+    }, 250);
+
+    return () => window.clearTimeout(timer);
   }, [location]);
 
   return (

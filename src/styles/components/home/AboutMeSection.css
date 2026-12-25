@@ -1,11 +1,39 @@
 .aboutme-section {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 5rem);
   padding: clamp(3.5rem, 7vw, 6rem) max(1.5rem, calc((100% - var(--content-width)) / 2));
-  background: var(--color-brand);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(242, 182, 61, 0.12), transparent 28%),
+    radial-gradient(circle at 85% 75%, rgba(255, 255, 255, 0.06), transparent 24%),
+    var(--color-brand);
   color: var(--color-surface);
+}
+
+.aboutme-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.aboutme-bg-orb--a {
+  top: -80px;
+  right: 10%;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(242, 182, 61, 0.22), transparent 68%);
+}
+
+.aboutme-bg-orb--b {
+  bottom: -60px;
+  left: 8%;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent 70%);
 }
 
 .aboutme-left {
@@ -14,6 +42,7 @@
 }
 
 .aboutme-image-circle {
+  position: relative;
   display: grid;
   width: min(100%, 350px);
   aspect-ratio: 1;
@@ -22,6 +51,7 @@
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 50%;
   background: radial-gradient(circle at 50% 42%, #fff4d6 0, #f7e7b9 54%, #dfe8d7 100%);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.18);
 }
 
 .aboutme-img {

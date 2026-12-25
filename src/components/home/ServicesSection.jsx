@@ -1,6 +1,7 @@
 import '../../styles/components/home/ServicesSection.css';
 import { Link } from 'react-router-dom';
 import { FaGlobe, FaLayerGroup, FaMobileAlt, FaPaintBrush, FaServer } from 'react-icons/fa';
+import Reveal from '../Reveal';
 
 const services = [
   {
@@ -30,33 +31,34 @@ const services = [
   },
 ];
 
-
 export default function ServicesSection() {
   return (
     <section className="services-section">
       <div className="services-header-row">
-        <div>
+        <Reveal>
           <h2 className="services-title">
             <span className="highlight">What I</span> <span className="normal">do</span>
           </h2>
-        </div>
+        </Reveal>
         <Link className="services-viewall" to="/skills">
           <span>View All Skills</span>
           <span className="arrow">→</span>
         </Link>
       </div>
       <div className="services-cards">
-        {services.map((service) => {
+        {services.map((service, index) => {
           const Icon = service.icon;
           return (
-            <article className="service-card" key={service.title}>
-              <div className="service-icon"><Icon aria-hidden="true" /></div>
-              <h3 className="service-title">{service.title}</h3>
-              <p className="service-desc">{service.desc}</p>
-            </article>
+            <Reveal key={service.title} delay={index * 0.06} y={20}>
+              <article className="service-card">
+                <div className="service-icon"><Icon aria-hidden="true" /></div>
+                <h3 className="service-title">{service.title}</h3>
+                <p className="service-desc">{service.desc}</p>
+              </article>
+            </Reveal>
           );
         })}
       </div>
     </section>
   );
-} 
+}

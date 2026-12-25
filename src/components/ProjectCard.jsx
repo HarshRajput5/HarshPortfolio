@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import './ProjectCard.css';
 
 export default function ProjectCard({ project }) {
   const [galleryOpen, setGalleryOpen] = useState(false);
   const dialogRef = useRef(null);
+  const pointerDownOnBackdrop = useRef(false);
   const screenshots = project.screenshots ?? [];
 
   useEffect(() => {
@@ -12,7 +14,14 @@ export default function ProjectCard({ project }) {
     }
   }, [galleryOpen]);
 
-  const openGallery = () => setGalleryOpen(true);
+  const openGallery = () => {
+    setGalleryOpen(true);
+    if (dialogRef.current && !dialogRef.current.open) {
+      pointerDownOnBackdrop.current = false;
+      dialogRef.current.scrollTop = 0;
+      dialogRef.current.showModal();
+    }
+  };
   const closeGallery = () => dialogRef.current?.close();
 
   return (
@@ -23,6 +32,8 @@ export default function ProjectCard({ project }) {
         tabIndex={screenshots.length ? 0 : undefined}
         aria-label={screenshots.length ? `${project.title}: Explore UI` : undefined}
         aria-haspopup={screenshots.length ? 'dialog' : undefined}
+        data-cursor={screenshots.length ? 'view' : undefined}
+        data-cursor-label={screenshots.length ? 'View ↗' : undefined}
         onClick={screenshots.length ? openGallery : undefined}
         onKeyDown={screenshots.length ? (event) => {
           if (event.key === 'Enter' || event.key === ' ' || event.code === 'Space') {
@@ -65,10 +76,14 @@ export default function ProjectCard({ project }) {
           ref={dialogRef}
           aria-labelledby={`gallery-title-${project.id}`}
           onClose={() => setGalleryOpen(false)}
+          onPointerDown={(event) => {
+            pointerDownOnBackdrop.current = event.target === dialogRef.current;
+          }}
           onClick={(event) => {
-            if (event.target === dialogRef.current) {
+            if (event.target === dialogRef.current && pointerDownOnBackdrop.current) {
               closeGallery();
             }
+            pointerDownOnBackdrop.current = false;
           }}
         >
           <header className="project-gallery-header">

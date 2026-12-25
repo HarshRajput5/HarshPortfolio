@@ -1,4 +1,6 @@
 import '../../styles/components/home/FavoriteToolsSection.css';
+import './FavoriteToolsMarquee.css';
+import Reveal from '../Reveal';
 
 const tools = [
   {
@@ -27,24 +29,31 @@ const tools = [
   },
 ];
 
-
 export default function FavoriteToolsSection() {
+  const marqueeTools = [...tools, ...tools];
+
   return (
-    <section className="favtools-section"  id="skills">
-      <div className="favtools-label">Current tools</div>
-      <h2 className="favtools-heading">
-        Tools behind my work
-      </h2>
-      <div className="favtools-row">
-        {tools.map((tool) => (
-          <div className="favtools-card" key={tool.name}>
-            <div className="favtools-icon-bg">
-              <img src={tool.img} alt={tool.name} className="favtools-icon" />
+    <section className="favtools-section" id="skills">
+      <Reveal>
+        <div className="favtools-label">Current tools</div>
+        <h2 className="favtools-heading">Tools behind my work</h2>
+      </Reveal>
+      <div className="favtools-marquee" aria-label="Tools marquee">
+        <div className="favtools-marquee-track">
+          {marqueeTools.map((tool, index) => (
+            <div
+              className="favtools-card"
+              key={`${tool.name}-${index}`}
+              aria-hidden={index >= tools.length ? 'true' : undefined}
+            >
+              <div className="favtools-icon-bg">
+                <img src={tool.img} alt={index < tools.length ? tool.name : ''} className="favtools-icon" />
+              </div>
+              <div className="favtools-name">{tool.name}</div>
             </div>
-            <div className="favtools-name">{tool.name}</div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );
-} 
+}
