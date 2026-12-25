@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '../../styles/components/home/LatestProjectsSection.css';
@@ -15,7 +15,10 @@ export default function LatestProjectsSection() {
   const sectionRef = useRef(null);
   const rowRef = useRef(null);
   const progressBarRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const indexRef = useRef(null);
+  const titleRef = useRef(null);
+  const dotsRef = useRef(null);
+  const lastIndexRef = useRef(0);
   const prefersReduced = useReducedMotion();
   const total = featuredProjects.length;
 
@@ -27,32 +30,49 @@ export default function LatestProjectsSection() {
       if (!slots || slots.length < 2) return;
 
       const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-      const step = isDesktop ? 560 : 460;
-      const enterY = isDesktop ? 90 : 60;
-      const exitY = isDesktop ? -70 : -45;
+      const step = isDesktop ? 520 : 420;
+      const enterY = isDesktop ? 80 : 50;
+      const exitY = isDesktop ? -60 : -40;
 
-      gsap.set(slots, { autoAlpha: 0, y: enterY, scale: 0.94, zIndex: 0 });
-      gsap.set(slots[0], { autoAlpha: 1, y: 0, scale: 1, zIndex: 3 });
+      gsap.set(slots, { autoAlpha: 0, y: enterY, scale: 0.95, zIndex: 0, force3D: true });
+      gsap.set(slots[0], { autoAlpha: 1, y: 0, scale: 1, zIndex: 3, force3D: true });
+
+      const syncHud = (progress) => {
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = `scaleX(${progress})`;
+        }
+        const nextIndex = Math.min(
+          slots.length - 1,
+          Math.floor(progress * slots.length)
+        );
+        if (nextIndex === lastIndexRef.current) return;
+        lastIndexRef.current = nextIndex;
+
+        if (indexRef.current) {
+          indexRef.current.textContent = String(nextIndex + 1).padStart(2, '0');
+        }
+        if (titleRef.current) {
+          titleRef.current.textContent = featuredProjects[nextIndex]?.title ?? '';
+        }
+        const dots = dotsRef.current?.children;
+        if (dots) {
+          for (let i = 0; i < dots.length; i += 1) {
+            dots[i].classList.toggle('is-active', i === nextIndex);
+          }
+        }
+      };
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 76px',
           end: `+=${slots.length * step}`,
-          scrub: 0.75,
+          scrub: 0.35,
           pin: true,
-          pinType: 'transform',
           anticipatePin: 1,
-          onUpdate: (self) => {
-            if (progressBarRef.current) {
-              progressBarRef.current.style.transform = `scaleX(${self.progress})`;
-            }
-            const nextIndex = Math.min(
-              slots.length - 1,
-              Math.floor(self.progress * slots.length)
-            );
-            setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
-          },
+          fastScrollEnd: true,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => syncHud(self.progress),
         },
       });
 
@@ -60,12 +80,12 @@ export default function LatestProjectsSection() {
         const at = (index - 1) * 1.2;
         tl.to(
           slots[index - 1],
-          { autoAlpha: 0, y: exitY, scale: 0.92, zIndex: 1, duration: 0.45, ease: 'power2.in' },
+          { autoAlpha: 0, y: exitY, scale: 0.92, zIndex: 1, duration: 0.45, ease: 'power2.in', force3D: true },
           at
         ).fromTo(
           slots[index],
-          { autoAlpha: 0, y: enterY, scale: 0.94 },
-          { autoAlpha: 1, y: 0, scale: 1, zIndex: 3, duration: 0.65, ease: 'power3.out' },
+          { autoAlpha: 0, y: enterY, scale: 0.95, force3D: true },
+          { autoAlpha: 1, y: 0, scale: 1, zIndex: 3, duration: 0.65, ease: 'power3.out', force3D: true },
           at + 0.45
         );
       }
@@ -73,8 +93,6 @@ export default function LatestProjectsSection() {
 
     return () => ctx.revert();
   }, [prefersReduced]);
-
-  const paddedCurrent = String(activeIndex + 1).padStart(2, '0');
 
   return (
     <section className="latestprojects-section" ref={sectionRef}>
@@ -99,16 +117,16 @@ export default function LatestProjectsSection() {
       {total > 1 && (
         <div className="latestprojects-stack-hud" aria-hidden="true">
           <div className="latestprojects-stack-meta">
-            <span className="latestprojects-stack-index">{paddedCurrent}</span>
-            <span className="latestprojects-stack-title">
-              {featuredProjects[activeIndex]?.title}
+            <span className="latestprojects-stack-index" ref={indexRef}>01</span>
+            <span className="latestprojects-stack-title" ref={titleRef}>
+              {featuredProjects[0]?.title}
             </span>
           </div>
-          <div className="latestprojects-stack-dots">
+          <div className="latestprojects-stack-dots" ref={dotsRef}>
             {featuredProjects.map((project, index) => (
               <span
                 key={project.id}
-                className={`latestprojects-stack-dot${index === activeIndex ? ' is-active' : ''}`}
+                className={`latestprojects-stack-dot${index === 0 ? ' is-active' : ''}`}
               />
             ))}
           </div>
