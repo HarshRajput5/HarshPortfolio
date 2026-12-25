@@ -3,6 +3,7 @@ import './ProjectCard.css';
 
 export default function ProjectCard({ project }) {
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
   const dialogRef = useRef(null);
   const pointerDownOnBackdrop = useRef(false);
   const screenshots = project.screenshots ?? [];
@@ -14,7 +15,21 @@ export default function ProjectCard({ project }) {
     }
   }, [galleryOpen]);
 
+  useEffect(() => {
+    if (!galleryOpen || screenshots.length < 2) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'ArrowRight') {
+        setActiveSlide((prev) => (prev + 1) % screenshots.length);
+      } else if (event.key === 'ArrowLeft') {
+        setActiveSlide((prev) => (prev - 1 + screenshots.length) % screenshots.length);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [galleryOpen, screenshots.length]);
+
   const openGallery = () => {
+    setActiveSlide(0);
     setGalleryOpen(true);
     if (dialogRef.current && !dialogRef.current.open) {
       pointerDownOnBackdrop.current = false;
@@ -23,6 +38,8 @@ export default function ProjectCard({ project }) {
     }
   };
   const closeGallery = () => dialogRef.current?.close();
+  const prevSlide = () => setActiveSlide((prev) => (prev - 1 + screenshots.length) % screenshots.length);
+  const nextSlide = () => setActiveSlide((prev) => (prev + 1) % screenshots.length);
 
   return (
     <>
@@ -88,7 +105,9 @@ export default function ProjectCard({ project }) {
         >
           <header className="project-gallery-header">
             <div>
-              <span className="project-gallery-count">{screenshots.length} UI previews</span>
+              <span className="project-gallery-count">
+                {activeSlide + 1} / {screenshots.length} UI previews
+              </span>
               <h2 id={`gallery-title-${project.id}`}>{project.title}</h2>
               {project.description && <p>{project.description}</p>}
             </div>
@@ -101,17 +120,53 @@ export default function ProjectCard({ project }) {
               ×
             </button>
           </header>
-          <div className="project-gallery-grid">
-            {screenshots.map(({ fileName, src }, index) => (
-              <figure className="project-gallery-image" key={fileName}>
+          <div className="project-slider">
+            <div className="project-slider-stage">
+              {screenshots.length > 1 && (
+                <button
+                  className="project-slider-nav project-slider-nav--prev"
+                  type="button"
+                  aria-label="Previous screenshot"
+                  onClick={prevSlide}
+                >
+                  ‹
+                </button>
+              )}
+              <figure className="project-slider-frame">
                 <img
-                  src={src}
-                  alt={`${project.title} app UI preview ${index + 1}`}
-                  loading="lazy"
+                  src={screenshots[activeSlide]?.src}
+                  alt={`${project.title} app UI preview ${activeSlide + 1}`}
                   decoding="async"
                 />
               </figure>
-            ))}
+              {screenshots.length > 1 && (
+                <button
+                  className="project-slider-nav project-slider-nav--next"
+                  type="button"
+                  aria-label="Next screenshot"
+                  onClick={nextSlide}
+                >
+                  ›
+                </button>
+              )}
+            </div>
+            {screenshots.length > 1 && (
+              <div className="project-slider-thumbs" role="tablist" aria-label="Screenshots">
+                {screenshots.map(({ fileName, src }, index) => (
+                  <button
+                    key={fileName}
+                    type="button"
+                    role="tab"
+                    aria-selected={index === activeSlide}
+                    aria-label={`View screenshot ${index + 1}`}
+                    className={`project-slider-thumb${index === activeSlide ? ' is-active' : ''}`}
+                    onClick={() => setActiveSlide(index)}
+                  >
+                    <img src={src} alt="" loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </dialog>
       )}
